@@ -1,45 +1,9 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import Confetti from "react-confetti";
-
-type WindowSize = {
-  width: number;
-  height: number;
-};
+import ConfettiLayer from "./confetti-layer";
 
 export default function Home() {
-  const [windowSize, setWindowSize] = useState<WindowSize>({
-    width: 0,
-    height: 0,
-  });
-
-  useEffect(() => {
-    const updateWindowSize = () => {
-      setWindowSize({
-        width: window.innerWidth,
-        height: window.innerHeight,
-      });
-    };
-
-    updateWindowSize();
-    window.addEventListener("resize", updateWindowSize);
-
-    return () => window.removeEventListener("resize", updateWindowSize);
-  }, []);
-
   return (
     <main className="construction-page">
-      <Confetti
-        aria-hidden="true"
-        colors={["#ffcf56", "#ff6b8a", "#5eead4", "#a78bfa", "#f8fafc"]}
-        gravity={0.16}
-        height={windowSize.height}
-        numberOfPieces={220}
-        recycle
-        style={{ pointerEvents: "none" }}
-        width={windowSize.width}
-      />
+      <ConfettiLayer />
 
       <div className="construction-glow" aria-hidden="true" />
 
