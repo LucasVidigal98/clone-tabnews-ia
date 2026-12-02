@@ -13,6 +13,18 @@ Use the scripts declared in `package.json` for development, validation, and
 production tasks rather than undocumented ad-hoc commands. Run the applicable
 linting, type-checking, testing, and build checks before submitting changes.
 
+## Linting and Formatting
+
+ESLint uses the flat configuration in `eslint.config.mjs`, based on
+`eslint-config-next` with Core Web Vitals and TypeScript rules. Run
+`npm run lint` to check the project and use `npm run lint:fix` only when
+automatic fixes are intended.
+
+Prettier is configured in `.prettierrc.json`, with generated and tooling files
+excluded through `.prettierignore`. Run `npm run format` to format supported
+files and `npm run format:check` to validate formatting without changing files.
+Run the formatting check and lint after code changes.
+
 ## Coding Style & Naming Conventions
 
 Use TypeScript and React. Follow the repository's linting and formatting
