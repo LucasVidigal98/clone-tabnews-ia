@@ -13,7 +13,7 @@ export default function Home() {
       >
         <div className="construction-badge">
           <span className="construction-badge-dot" aria-hidden="true" />
-          Em preparação
+          Em construção
         </div>
 
         <p className="construction-kicker">
